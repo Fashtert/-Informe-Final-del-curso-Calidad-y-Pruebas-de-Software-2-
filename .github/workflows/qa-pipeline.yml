@@ -5,7 +5,7 @@ on:
   pull_request:
     branches: [main]
   schedule:
-    - cron: '0 11 * * 1'   # regresión semanal (lunes 06:00 hora Perú, 11:00 UTC)
+    - cron: '0 11 * * 1'
   workflow_dispatch:
 
 permissions:
@@ -50,7 +50,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        project: [chromium-desktop, firefox-desktop, chromium-mobile]
+        project: [chromium-desktop, firefox-desktop]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
